@@ -19,9 +19,6 @@ vi.mock("@stellar/stellar-sdk", () => ({
 const mockUseWallet = vi.fn()
 vi.mock("@/hooks/useWallet", () => ({
   useWallet: () => mockUseWallet() as unknown as Record<string, unknown>,
-}))
-
-vi.mock("@/hooks/WalletProvider", () => ({
   WalletProvider: ({ children }: { children: ReactNode }) => children,
 }))
 
@@ -36,10 +33,6 @@ vi.mock("@/lib/stellar", () => ({
   CONTRACTS: { tokenLocker: "CONTRACT_LOCKER" },
   isValidStellarAddress: (addr: string) => addr.startsWith("G") && addr.length === 56,
   isValidStellarContractAddress: (addr: string) => addr.startsWith("C") && addr.length === 56,
-  getTokenBalance: vi.fn().mockResolvedValue(0),
-  // Token metadata lookups (getOnChainTokenMeta) go through simulateCall; a null
-  // result makes them fall back to defaults.
-  simulateCall: vi.fn().mockResolvedValue(null),
 }))
 
 describe("CreateTokenLockForm Validation Rules", () => {
